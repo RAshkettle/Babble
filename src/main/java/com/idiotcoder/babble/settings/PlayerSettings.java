@@ -7,9 +7,8 @@ import java.util.UUID;
 public class PlayerSettings {
     private Map<String, ChannelSettings> channels = new HashMap<>();
 
-    public PlayerSettings() {
+    public PlayerSettings(GlobalSettings global) {
         // Default settings
-        GlobalSettings global = babblePlugin.getInstance().getSettingsManager().getGlobalSettings();
         for (String channel : global.getCustomChannels()) {
             channels.put(channel, new ChannelSettings());
         }

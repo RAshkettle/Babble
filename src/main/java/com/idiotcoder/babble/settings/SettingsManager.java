@@ -59,7 +59,7 @@ public class SettingsManager {
     }
 
     public PlayerSettings getSettings(UUID uuid) {
-        return playerSettingsMap.computeIfAbsent(uuid, this::loadSettings);
+        return playerSettingsMap.computeIfAbsent(uuid, k -> loadSettings(uuid));
     }
 
     public void saveSettings(UUID uuid) {
@@ -77,15 +77,15 @@ public class SettingsManager {
     private PlayerSettings loadSettings(UUID uuid) {
         File playerFile = getPlayerFile(uuid);
         if (!playerFile.exists()) {
-            return new PlayerSettings();
+            return new PlayerSettings(globalSettings);
         }
 
         try (FileReader reader = new FileReader(playerFile)) {
             PlayerSettings settings = GSON.fromJson(reader, PlayerSettings.class);
-            return settings != null ? settings : new PlayerSettings();
+            return settings != null ? settings : new PlayerSettings(globalSettings);
         } catch (IOException e) {
             LOGGER.at(Level.WARNING).withCause(e).log("[babble] Failed to load settings for player " + uuid);
-            return new PlayerSettings();
+            return new PlayerSettings(globalSettings);
         }
     }
 
