@@ -24,7 +24,7 @@ Group {
 
   // Title
   Label {
-    Text: "babble Admin UI";
+    Text: "Babble Admin UI";
     Anchor: (Height: 40);
     Style: (FontSize: 24, TextColor: #ffffff, HorizontalAlignment: Center, RenderBold: true);
   }
@@ -33,37 +33,16 @@ Group {
   Group { Anchor: (Height: 1); Background: #2b3542; }
   Group { Anchor: (Height: 16); }
 
-  // Info
-  Group {
-    LayoutMode: Top;
-    FlexWeight: 1;
-    
-    Label {
-      Text: "Welcome to the babble Admin UI.";
-      Style: (FontSize: 16, TextColor: #ffffff, HorizontalAlignment: Center);
-    }
-    
-    Group { Anchor: (Height: 20); }
-    
-    Label {
-      Text: "This area is for server administrators.";
-      Style: (FontSize: 14, TextColor: #96a9be, HorizontalAlignment: Center);
-    }
-  }
 
-  // Status text
-  Label #StatusText {
-    Text: "Plugin is running normally";
-    Anchor: (Height: 30);
-    Style: (FontSize: 14, TextColor: #96a9be, HorizontalAlignment: Center);
-  }
+
+
 
   // Buttons row
   Group {
     LayoutMode: Center;
     Anchor: (Height: 50);
 
-    TextButton #RefreshButton {
+    TextButton #AddChannelButton {
       Text: "Add New Channel";
       Anchor: (Width: 150, Height: 44);
       Style: @PrimaryButton;

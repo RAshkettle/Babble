@@ -52,8 +52,8 @@ public class AdminUI extends InteractiveCustomUIPage<AdminUI.UIEventData> {
         // Bind refresh button
         evt.addEventBinding(
             CustomUIEventBindingType.Activating,
-            "#RefreshButton",
-            new EventData().append("Action", "refresh"),
+            "#AddChannelButton",
+            new EventData().append("Action", "add"),
             false
         );
 
@@ -77,7 +77,7 @@ public class AdminUI extends InteractiveCustomUIPage<AdminUI.UIEventData> {
         UICommandBuilder cmd = new UICommandBuilder();
 
         switch (data.action) {
-            case "refresh":
+            case "add":
                 cmd.set("#StatusText.Text", "Add New Channel clicked.");
                 this.sendUpdate(cmd, false);
                 break;
