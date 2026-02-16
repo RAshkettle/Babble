@@ -97,4 +97,15 @@ public class SettingsManager {
         saveSettings(uuid);
         playerSettingsMap.remove(uuid);
     }
+
+    public void setLastWhisperer(UUID playerUuid, UUID whispererUuid) {
+        // Set in PlayerSettings
+        getSettings(playerUuid).setLastWhispererUuid(whispererUuid);
+        saveSettings(playerUuid); // Save immediately to persist
+    }
+
+    public UUID getLastWhisperer(UUID playerUuid) {
+        // Get from PlayerSettings
+        return getSettings(playerUuid).getLastWhispererUuid();
+    }
 }

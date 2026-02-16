@@ -6,6 +6,7 @@ import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.logger.HytaleLogger;
 
 import com.idiotcoder.babble.commands.ChannelsCommand;
+import com.idiotcoder.babble.commands.ReplyCommand;
 import com.idiotcoder.babble.commands.WhisperCommand;
 import com.idiotcoder.babble.commands.babblePluginCommand;
 import com.idiotcoder.babble.listeners.PlayerListener;
@@ -75,6 +76,8 @@ public class babblePlugin extends JavaPlugin {
             LOGGER.at(Level.INFO).log("[babble] Registered /channels command");
             getCommandRegistry().registerCommand(new WhisperCommand());
             LOGGER.at(Level.INFO).log("[babble] Registered /whisper command");
+            getCommandRegistry().registerCommand(new ReplyCommand());
+            LOGGER.at(Level.INFO).log("[babble] Registered /r command");
 
         } catch (Exception e) {
             LOGGER.at(Level.WARNING).withCause(e).log("[babble] Failed to register commands");

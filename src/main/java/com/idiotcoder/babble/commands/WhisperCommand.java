@@ -57,6 +57,9 @@ public class WhisperCommand extends CommandBase {
                 Message.raw(author).color(Color.GREEN),
                 Message.raw(" > " + message).color(targetSettings.getColor())));
         
+        // Update last whisperer for target
+        babblePlugin.getInstance().getSettingsManager().setLastWhisperer(target.getUuid(), ctx.sender().getUuid());
+
         // Also send to author
         ctx.sendMessage(Message.join(
                 Message.raw("[To " + target.getUsername() + "] ").color(targetSettings.getColor()),
