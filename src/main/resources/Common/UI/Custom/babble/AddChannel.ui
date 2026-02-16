@@ -33,10 +33,47 @@ Group {
   Group { Anchor: (Height: 1); Background: #2b3542; }
   Group { Anchor: (Height: 16); }
 
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+    // Name field
+    Group {
+      Anchor: (Height: 40);
+      LayoutMode: Left;
+
+      Label {
+        Text: "Name:";
+        Anchor: (Width: 60);
+        Style: (FontSize: 16, TextColor: #ffffff, VerticalAlignment: Center);
+      }
+    }
+    Group { Anchor: (Height: 20); }
+
+    // Color picker
+    Group {
+      Anchor: (Height: 40);
+      LayoutMode: Left;
+
+      Label {
+        Text: "Color:";
+        Anchor: (Width: 60);
+        Style: (FontSize: 16, TextColor: #ffffff, VerticalAlignment: Center);
+      }
+
+      TextButton #ColorPickerButton {
+        Text: "Select Color";
+        Anchor: (Width: 150, Height: 34);
+        Style: @SecondaryButton;
+      }
+    }
 
 
+  }
 
 
+  // Separator
+  Group { Anchor: (Height: 1); Background: #2b3542; }
+  Group { Anchor: (Height: 16); }
   // Buttons row
   Group {
     LayoutMode: Center;
