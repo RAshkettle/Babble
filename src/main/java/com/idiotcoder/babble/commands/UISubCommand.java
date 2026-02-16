@@ -10,12 +10,12 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-import com.idiotcoder.babble.ui.babbleDashboardUI;
+import com.idiotcoder.babble.ui.AdminUI;
 
 import javax.annotation.Nonnull;
 
 /**
- * /bab ui - Open the plugin dashboard UI
+ * /bab ui - Open the plugin admin UI
  *
  * Extends AbstractPlayerCommand to ensure proper thread handling
  * when opening custom UI pages.
@@ -27,9 +27,9 @@ public class UISubCommand extends AbstractPlayerCommand {
     }
 
     protected UISubCommand(String name) {
-        super(name, "Open the plugin dashboard");
+        super(name, "Open the plugin admin UI");
         if (name.equals("ui")) {
-            this.addAliases(new String[]{"dashboard", "gui"});
+            this.addAliases(new String[]{"adminui", "gui"});
         }
     }
 
@@ -49,7 +49,7 @@ public class UISubCommand extends AbstractPlayerCommand {
             @Nonnull PlayerRef playerRef,
             @Nonnull World world
     ) {
-        context.sendMessage(Message.raw("Opening babble Dashboard..."));
+        context.sendMessage(Message.raw("Opening babble Admin UI..."));
 
         try {
             // Get the player component (safe - we're on world thread)
@@ -60,11 +60,11 @@ public class UISubCommand extends AbstractPlayerCommand {
             }
 
             // Create and open the custom page
-            babbleDashboardUI dashboardPage = new babbleDashboardUI(playerRef);
-            player.getPageManager().openCustomPage(ref, store, dashboardPage);
-            context.sendMessage(Message.raw("Dashboard opened. Press ESC to close."));
+            AdminUI adminPage = new AdminUI(playerRef);
+            player.getPageManager().openCustomPage(ref, store, adminPage);
+            context.sendMessage(Message.raw("Admin UI opened. Press ESC to close."));
         } catch (Exception e) {
-            context.sendMessage(Message.raw("Error opening dashboard: " + e.getMessage()));
+            context.sendMessage(Message.raw("Error opening Admin UI: " + e.getMessage()));
         }
     }
 }

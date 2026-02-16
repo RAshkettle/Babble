@@ -8,7 +8,7 @@ import com.hypixel.hytale.server.core.command.system.basecommands.AbstractComman
  * - /bab help - Show available commands
  * - /bab info - Show plugin information
  * - /bab reload - Reload plugin configuration
- * - /bab ui - Open the plugin dashboard
+ * - /bab ui - Open the plugin admin UI
  */
 public class babblePluginCommand extends AbstractCommandCollection {
 

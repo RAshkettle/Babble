@@ -7,41 +7,34 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
-import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
-import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.entities.player.pages.InteractiveCustomUIPage;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.core.util.NotificationUtil;
-
-import com.idiotcoder.babble.babblePlugin;
-import com.idiotcoder.babble.settings.ChannelSettings;
-import com.idiotcoder.babble.settings.PlayerSettings;
 
 import java.awt.Color;
 import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
- * babble Dashboard UI
+ * Admin UI
  *
- * A simple interactive dashboard page showing plugin information
+ * A simple interactive admin page showing plugin information
  * with refresh and close buttons.
  */
-public class babbleDashboardUI extends InteractiveCustomUIPage<babbleDashboardUI.UIEventData> {
+public class AdminUI extends InteractiveCustomUIPage<AdminUI.UIEventData> {
 
     // Path relative to Common/UI/Custom/
-    public static final String LAYOUT = "babble/Dashboard.ui";
+    public static final String LAYOUT = "babble/admin.ui";
 
     private final PlayerRef playerRef;
     private static final List<Color> COLORS = List.of(
             Color.ORANGE, Color.GREEN, Color.CYAN, Color.PINK, Color.YELLOW, Color.WHITE, Color.RED
     );
 
-    public babbleDashboardUI(@Nonnull PlayerRef playerRef) {
+    public AdminUI(@Nonnull PlayerRef playerRef) {
         super(playerRef, CustomPageLifetime.CanDismiss, UIEventData.CODEC);
         this.playerRef = playerRef;
     }
@@ -85,7 +78,7 @@ public class babbleDashboardUI extends InteractiveCustomUIPage<babbleDashboardUI
 
         switch (data.action) {
             case "refresh":
-                cmd.set("#StatusText.Text", "Dashboard refreshed.");
+                cmd.set("#StatusText.Text", "Admin UI refreshed.");
                 this.sendUpdate(cmd, false);
                 break;
 

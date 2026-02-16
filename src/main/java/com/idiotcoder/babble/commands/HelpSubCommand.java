@@ -27,7 +27,7 @@ public class HelpSubCommand extends CommandBase {
         context.sendMessage(Message.raw("/bab help - Show this help message"));
         context.sendMessage(Message.raw("/bab info - Show plugin information"));
         context.sendMessage(Message.raw("/bab reload - Reload configuration"));
-        context.sendMessage(Message.raw("/bab ui - Open the dashboard UI"));
+        context.sendMessage(Message.raw("/bab ui - Open the Admin UI"));
         context.sendMessage(Message.raw("========================"));
     }
 }
