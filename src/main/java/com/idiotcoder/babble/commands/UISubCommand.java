@@ -23,14 +23,19 @@ import javax.annotation.Nonnull;
 public class UISubCommand extends AbstractPlayerCommand {
 
     public UISubCommand() {
-        super("ui", "Open the plugin dashboard");
-        this.addAliases(new String[]{"dashboard", "gui"});
-        this.setPermissionGroup(null);
+        this("ui");
+    }
+
+    protected UISubCommand(String name) {
+        super(name, "Open the plugin dashboard");
+        if (name.equals("ui")) {
+            this.addAliases(new String[]{"dashboard", "gui"});
+        }
     }
 
     @Override
     protected boolean canGeneratePermission() {
-        return false;
+        return true;
     }
 
     /**

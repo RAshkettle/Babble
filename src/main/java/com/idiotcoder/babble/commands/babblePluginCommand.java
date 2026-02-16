@@ -19,11 +19,13 @@ public class babblePluginCommand extends AbstractCommandCollection {
         this.addSubCommand(new HelpSubCommand());
         this.addSubCommand(new InfoSubCommand());
         this.addSubCommand(new ReloadSubCommand());
-        this.addSubCommand(new UISubCommand());
+        
+        UISubCommand uiSubCommand = new UISubCommand();
+        this.addSubCommand(uiSubCommand);
     }
 
     @Override
     protected boolean canGeneratePermission() {
-        return false; // No permission required for base command
+        return true;
     }
 }

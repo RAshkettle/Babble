@@ -17,6 +17,12 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.NotificationUtil;
 
+import com.idiotcoder.babble.babblePlugin;
+import com.idiotcoder.babble.settings.ChannelSettings;
+import com.idiotcoder.babble.settings.PlayerSettings;
+
+import java.awt.Color;
+import java.util.List;
 import javax.annotation.Nonnull;
 
 /**
@@ -31,7 +37,9 @@ public class babbleDashboardUI extends InteractiveCustomUIPage<babbleDashboardUI
     public static final String LAYOUT = "babble/Dashboard.ui";
 
     private final PlayerRef playerRef;
-    private int refreshCount = 0;
+    private static final List<Color> COLORS = List.of(
+            Color.ORANGE, Color.GREEN, Color.CYAN, Color.PINK, Color.YELLOW, Color.WHITE, Color.RED
+    );
 
     public babbleDashboardUI(@Nonnull PlayerRef playerRef) {
         super(playerRef, CustomPageLifetime.CanDismiss, UIEventData.CODEC);
@@ -73,19 +81,12 @@ public class babbleDashboardUI extends InteractiveCustomUIPage<babbleDashboardUI
     ) {
         if (data.action == null) return;
 
+        UICommandBuilder cmd = new UICommandBuilder();
+
         switch (data.action) {
             case "refresh":
-                refreshCount++;
-                UICommandBuilder cmd = new UICommandBuilder();
-                cmd.set("#StatusText.Text", "Refreshed " + refreshCount + " time(s)!");
+                cmd.set("#StatusText.Text", "Dashboard refreshed.");
                 this.sendUpdate(cmd, false);
-
-                NotificationUtil.sendNotification(
-                    playerRef.getPacketHandler(),
-                    Message.raw("babble"),
-                    Message.raw("Dashboard refreshed!"),
-                    NotificationStyle.Success
-                );
                 break;
 
             case "close":

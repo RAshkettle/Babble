@@ -5,11 +5,14 @@ import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.logger.HytaleLogger;
 
-import com.idiotcoder.babble.commands.MsgCommand;
+import com.idiotcoder.babble.commands.ChannelsCommand;
+import com.idiotcoder.babble.commands.WhisperCommand;
 import com.idiotcoder.babble.commands.babblePluginCommand;
 import com.idiotcoder.babble.listeners.PlayerListener;
+import com.idiotcoder.babble.settings.SettingsManager;
 
 import javax.annotation.Nonnull;
+import java.nio.file.Path;
 import java.util.logging.Level;
 
 /**
@@ -19,9 +22,13 @@ public class babblePlugin extends JavaPlugin {
 
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
     private static babblePlugin instance;
+    private SettingsManager settingsManager;
+
+    private final JavaPluginInit init;
 
     public babblePlugin(@Nonnull JavaPluginInit init) {
         super(init);
+        this.init = init;
         instance = this;
     }
 
@@ -33,9 +40,20 @@ public class babblePlugin extends JavaPlugin {
         return instance;
     }
 
+    public SettingsManager getSettingsManager() {
+        return settingsManager;
+    }
+
+    public Path getDataPath() {
+        return init.getDataDirectory();
+    }
+
     @Override
     protected void setup() {
         LOGGER.at(Level.INFO).log("[babble] Setting up...");
+
+        // Initialize settings manager
+        this.settingsManager = new SettingsManager(this);
 
         // Register commands
         registerCommands();
@@ -53,8 +71,10 @@ public class babblePlugin extends JavaPlugin {
         try {
             getCommandRegistry().registerCommand(new babblePluginCommand());
             LOGGER.at(Level.INFO).log("[babble] Registered /bab command");
-            getCommandRegistry().registerCommand(new MsgCommand());
-            LOGGER.at(Level.INFO).log("[babble] Registered /msg command");
+            getCommandRegistry().registerCommand(new ChannelsCommand());
+            LOGGER.at(Level.INFO).log("[babble] Registered /channels command");
+            getCommandRegistry().registerCommand(new WhisperCommand());
+            LOGGER.at(Level.INFO).log("[babble] Registered /whisper command");
 
         } catch (Exception e) {
             LOGGER.at(Level.WARNING).withCause(e).log("[babble] Failed to register commands");

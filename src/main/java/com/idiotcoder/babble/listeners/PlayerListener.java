@@ -4,6 +4,7 @@ import com.hypixel.hytale.event.EventRegistry;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.event.events.player.PlayerConnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
+import com.idiotcoder.babble.babblePlugin;
 
 import java.util.logging.Level;
 
@@ -45,6 +46,10 @@ public class PlayerListener {
      * @param event The player connect event
      */
     private void onPlayerConnect(PlayerConnectEvent event) {
+        if (event.getPlayerRef() != null) {
+            babblePlugin.getInstance().getSettingsManager().getSettings(event.getPlayerRef().getUuid());
+        }
+
         String playerName = event.getPlayerRef() != null ? event.getPlayerRef().getUsername() : "Unknown";
         String worldName = event.getWorld() != null ? event.getWorld().getName() : "unknown";
 
@@ -62,6 +67,10 @@ public class PlayerListener {
      * @param event The player disconnect event
      */
     private void onPlayerDisconnect(PlayerDisconnectEvent event) {
+        if (event.getPlayerRef() != null) {
+            babblePlugin.getInstance().getSettingsManager().unloadPlayer(event.getPlayerRef().getUuid());
+        }
+
         String playerName = event.getPlayerRef() != null ? event.getPlayerRef().getUsername() : "Unknown";
 
         LOGGER.at(Level.INFO).log("[babble] Player %s disconnected", playerName);

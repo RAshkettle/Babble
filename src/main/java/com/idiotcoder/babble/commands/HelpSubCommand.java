@@ -13,18 +13,17 @@ public class HelpSubCommand extends CommandBase {
 
     public HelpSubCommand() {
         super("help", "Show available commands");
-        this.setPermissionGroup(null);
     }
 
     @Override
     protected boolean canGeneratePermission() {
-        return false;
+        return true;
     }
 
     @Override
     protected void executeSync(@Nonnull CommandContext context) {
         context.sendMessage(Message.raw(""));
-        context.sendMessage(Message.raw("=== babble Commands ==="));
+        context.sendMessage(Message.raw("=== babble Admin Commands ==="));
         context.sendMessage(Message.raw("/bab help - Show this help message"));
         context.sendMessage(Message.raw("/bab info - Show plugin information"));
         context.sendMessage(Message.raw("/bab reload - Reload configuration"));

@@ -1,0 +1,28 @@
+package com.idiotcoder.babble.settings;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class GlobalSettings {
+    private List<String> customChannels = new ArrayList<>();
+
+    public GlobalSettings() {
+        // Initial defaults
+        if (!customChannels.contains("whisper")) {
+            customChannels.add("whisper");
+        }
+        if (!customChannels.contains("global")) {
+            customChannels.add("global");
+        }
+    }
+
+    public List<String> getCustomChannels() {
+        return customChannels;
+    }
+
+    public void addChannel(String name) {
+        if (!customChannels.contains(name.toLowerCase())) {
+            customChannels.add(name.toLowerCase());
+        }
+    }
+}
