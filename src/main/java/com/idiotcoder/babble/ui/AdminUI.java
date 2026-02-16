@@ -78,8 +78,8 @@ public class AdminUI extends InteractiveCustomUIPage<AdminUI.UIEventData> {
 
         switch (data.action) {
             case "add":
-                cmd.set("#StatusText.Text", "Add New Channel clicked.");
-                this.sendUpdate(cmd, false);
+                //cmd.set("#StatusText.Text", "Add New Channel clicked.");
+                //this.sendUpdate(cmd, false);
                 break;
 
             case "close":
