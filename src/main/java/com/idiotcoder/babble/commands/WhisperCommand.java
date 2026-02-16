@@ -11,14 +11,14 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 
 import java.awt.Color;
 
-public class MsgCommand extends CommandBase {
+public class WhisperCommand extends CommandBase {
     @Nonnull
     private final RequiredArg<PlayerRef> playerArg;
 
     @Nonnull
     private final RequiredArg<String> messageArg;
 
-    public MsgCommand() {
+    public WhisperCommand() {
         super("whisper", "Send a private message to a player", false);
         this.playerArg = this.withRequiredArg("player", "com.idiotcoder.babble.commands.msg.arg.player",
                 ArgTypes.PLAYER_REF);
