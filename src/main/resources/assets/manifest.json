@@ -1,0 +1,10 @@
+{
+  "Group": "com.idiotcoder",
+  "Name": "babble",
+  "Version": "1.0.0",
+  "Description": "A Hytale chat mod",
+  "Authors": [{"Name": "idiotcoder"}],
+  "Main": "com.idiotcoder.babble.babblePlugin",
+  "LoadOrder": "POSTWORLD",
+  "IncludesAssetPack": true
+}
