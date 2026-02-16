@@ -1,0 +1,10 @@
+{
+  "groupId": "com.idiotcoder",
+  "artifactId": "babble",
+  "modName": "babble",
+  "version": "1.0.0",
+  "buildSystem": "Gradle",
+  "language": "Java",
+  "jarPath": "build/libs/babble-1.0.0.jar",
+  "buildTask": "shadowJar"
+}
