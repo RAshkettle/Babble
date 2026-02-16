@@ -78,7 +78,7 @@ public class AdminUI extends InteractiveCustomUIPage<AdminUI.UIEventData> {
 
         switch (data.action) {
             case "refresh":
-                cmd.set("#StatusText.Text", "Admin UI refreshed.");
+                cmd.set("#StatusText.Text", "Add New Channel clicked.");
                 this.sendUpdate(cmd, false);
                 break;
 

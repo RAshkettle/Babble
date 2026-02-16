@@ -100,8 +100,8 @@ Group {
     Anchor: (Height: 50);
 
     TextButton #RefreshButton {
-      Text: "Refresh";
-      Anchor: (Width: 100, Height: 44);
+      Text: "Add New Channel";
+      Anchor: (Width: 150, Height: 44);
       Style: @PrimaryButton;
     }
 
