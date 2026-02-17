@@ -37,18 +37,20 @@ Group {
 
 
 
+  // Content
+  Group {
+    FlexWeight: 1;
+    LayoutMode: Center;
+    Label {
+      Text: "Coming Soon";
+      Style: (FontSize: 32, TextColor: #96a9be, HorizontalAlignment: Center, VerticalAlignment: Center, RenderBold: true);
+    }
+  }
+
   // Buttons row
   Group {
     LayoutMode: Center;
     Anchor: (Height: 50);
-
-    TextButton #AddChannelButton {
-      Text: "Add New Channel";
-      Anchor: (Width: 150, Height: 44);
-      Style: @PrimaryButton;
-    }
-
-    Group { Anchor: (Width: 16); }
 
     TextButton #CloseButton {
       Text: "Close";

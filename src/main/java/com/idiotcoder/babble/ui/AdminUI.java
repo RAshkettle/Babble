@@ -56,14 +56,6 @@ public class AdminUI extends InteractiveCustomUIPage<AdminUI.UIEventData> {
         // Load base layout
         cmd.append(LAYOUT);
 
-        // Bind refresh button
-        evt.addEventBinding(
-            CustomUIEventBindingType.Activating,
-            "#AddChannelButton",
-            new EventData().append("Action", "add"),
-            false
-        );
-
         // Bind close button
         evt.addEventBinding(
             CustomUIEventBindingType.Activating,
@@ -84,21 +76,6 @@ public class AdminUI extends InteractiveCustomUIPage<AdminUI.UIEventData> {
         UICommandBuilder cmd = new UICommandBuilder();
 
         switch (data.action) {
-            case "add":
-                try {
-                    Player player = store.getComponent(ref, Player.getComponentType());
-                    if (player == null) {
-                        LOGGER.at(Level.INFO).log("[babble] ERROR:  Could not get Player Component");
-                        return;
-                    }
-
-                    AddChannelsUI addChannelUI = new AddChannelsUI(playerRef);
-                    player.getPageManager().openCustomPage(ref, store, addChannelUI);
-                } catch (Exception e) {
-                    LOGGER.at(Level.INFO).log("[babble] ERROR:  Error getting Add Channels UI");
-                }
-                break;
-
             case "close":
                 this.close();
                 break;
