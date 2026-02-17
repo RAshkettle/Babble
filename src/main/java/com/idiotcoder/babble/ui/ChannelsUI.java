@@ -53,12 +53,16 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
         PlayerSettings settings = babblePlugin.getInstance().getSettingsManager().getSettings(playerRef.getUuid());
         ChannelSettings whisper = settings.getChannel("whisper");
         ChannelSettings say = settings.getChannel("say");
+        ChannelSettings help = settings.getChannel("help");
 
         cmd.set("#WhisperToggle.Text", whisper.isEnabled() ? "Enabled" : "Disabled");
         cmd.set("#WhisperColor.Text", "Color: " + getColorName(whisper.getColor()));
 
         cmd.set("#SayToggle.Text", say.isEnabled() ? "Enabled" : "Disabled");
         cmd.set("#SayColor.Text", "Color: " + getColorName(say.getColor()));
+
+        cmd.set("#HelpToggle.Text", help.isEnabled() ? "Enabled" : "Disabled");
+        cmd.set("#HelpColor.Text", "Color: " + getColorName(help.getColor()));
 
         evt.addEventBinding(
             CustomUIEventBindingType.Activating,
@@ -85,6 +89,20 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
             CustomUIEventBindingType.Activating,
             "#SayColor",
             new EventData().append("Action", "cycle_say_color"),
+            false
+        );
+
+        evt.addEventBinding(
+            CustomUIEventBindingType.Activating,
+            "#HelpToggle",
+            new EventData().append("Action", "toggle_help"),
+            false
+        );
+
+        evt.addEventBinding(
+            CustomUIEventBindingType.Activating,
+            "#HelpColor",
+            new EventData().append("Action", "cycle_help_color"),
             false
         );
 
@@ -132,6 +150,7 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
         PlayerSettings settings = babblePlugin.getInstance().getSettingsManager().getSettings(playerRef.getUuid());
         ChannelSettings whisper = settings.getChannel("whisper");
         ChannelSettings say = settings.getChannel("say");
+        ChannelSettings help = settings.getChannel("help");
         UICommandBuilder cmd = new UICommandBuilder();
 
         switch (data.action) {
@@ -159,6 +178,20 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
 
             case "cycle_say_color":
                 cycleColor(say, "#SayColor", "/say", cmd);
+                this.sendUpdate(cmd, false);
+                babblePlugin.getInstance().getSettingsManager().saveSettings(playerRef.getUuid());
+                break;
+
+            case "toggle_help":
+                help.setEnabled(!help.isEnabled());
+                cmd.set("#HelpToggle.Text", help.isEnabled() ? "Enabled" : "Disabled");
+                cmd.set("#StatusText.Text", "/help toggled " + (help.isEnabled() ? "ON" : "OFF"));
+                this.sendUpdate(cmd, false);
+                babblePlugin.getInstance().getSettingsManager().saveSettings(playerRef.getUuid());
+                break;
+
+            case "cycle_help_color":
+                cycleColor(help, "#HelpColor", "/help", cmd);
                 this.sendUpdate(cmd, false);
                 babblePlugin.getInstance().getSettingsManager().saveSettings(playerRef.getUuid());
                 break;

@@ -17,6 +17,9 @@ public class GlobalSettings {
         if (!customChannels.contains("global")) {
             customChannels.add("global");
         }
+        if (!customChannels.contains("help")) {
+            customChannels.add("help");
+        }
     }
 
     public List<String> getCustomChannels() {
