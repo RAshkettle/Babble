@@ -21,13 +21,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class ReplyCommand extends AbstractPlayerCommand {
-    @Nonnull
-    private final RequiredArg<String> messageArg;
+
 
     public ReplyCommand() {
         super("r", "Reply to the last person who whispered you");
-        this.messageArg = this.withRequiredArg("message", "com.idiotcoder.babble.commands.msg.arg.message",
-                ArgTypes.STRING);
+        this.setAllowsExtraArguments(true);
     }
 
     @Override
@@ -51,6 +49,23 @@ public class ReplyCommand extends AbstractPlayerCommand {
             return;
         }
 
+
+        String input = context.getInputString();
+        String[] parts = input.trim().split("\\s+");
+
+
+        // parts[0] is "r",   the rest is the message
+        if (parts.length < 2) {
+            context.sendMessage(Message.raw("Usage: /r <player> <message>").color("#FF5555"));
+            return;
+        }
+
+        String cmd = parts[0];
+
+
+        // Get everything after the command as the message
+        int messageStart = input.indexOf(cmd) + cmd.length();
+        String message = input.substring(messageStart).trim();
         // Reusing logic from WhisperCommand
         ChannelSettings targetSettings = babblePlugin.getInstance().getSettingsManager()
                 .getSettings(target.getUuid()).getChannel("whisper");
@@ -61,7 +76,6 @@ public class ReplyCommand extends AbstractPlayerCommand {
         }
 
         String author = context.sender().getDisplayName();
-        String message = (String) context.get(this.messageArg);
 
         target.sendMessage(Message.join(
                 Message.raw("[Whisper] ").color(targetSettings.getColor()),
