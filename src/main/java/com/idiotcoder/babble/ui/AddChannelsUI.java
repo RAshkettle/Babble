@@ -76,8 +76,7 @@ public class AddChannelsUI extends InteractiveCustomUIPage<AddChannelsUI.UIEvent
 
         switch (data.action) {
             case "save":
-                //cmd.set("#StatusText.Text", "Add New Channel clicked.");
-                //this.sendUpdate(cmd, false);
+                this.close();
                 break;
 
             case "close":

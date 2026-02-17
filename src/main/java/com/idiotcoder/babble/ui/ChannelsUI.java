@@ -52,16 +52,13 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
 
         PlayerSettings settings = babblePlugin.getInstance().getSettingsManager().getSettings(playerRef.getUuid());
         ChannelSettings whisper = settings.getChannel("whisper");
+        ChannelSettings say = settings.getChannel("say");
 
         cmd.set("#WhisperToggle.Text", whisper.isEnabled() ? "Enabled" : "Disabled");
         cmd.set("#WhisperColor.Text", "Color: " + getColorName(whisper.getColor()));
 
-        evt.addEventBinding(
-            CustomUIEventBindingType.Activating,
-            "#RefreshButton",
-            new EventData().append("Action", "refresh"),
-            false
-        );
+        cmd.set("#SayToggle.Text", say.isEnabled() ? "Enabled" : "Disabled");
+        cmd.set("#SayColor.Text", "Color: " + getColorName(say.getColor()));
 
         evt.addEventBinding(
             CustomUIEventBindingType.Activating,
@@ -79,10 +76,38 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
 
         evt.addEventBinding(
             CustomUIEventBindingType.Activating,
+            "#SayToggle",
+            new EventData().append("Action", "toggle_say"),
+            false
+        );
+
+        evt.addEventBinding(
+            CustomUIEventBindingType.Activating,
+            "#SayColor",
+            new EventData().append("Action", "cycle_say_color"),
+            false
+        );
+
+        evt.addEventBinding(
+            CustomUIEventBindingType.Activating,
             "#CloseButton",
             new EventData().append("Action", "close"),
             false
         );
+    }
+
+    private void cycleColor(ChannelSettings channel, String componentId, String channelName, UICommandBuilder cmd) {
+        int currentIndex = -1;
+        for (int i = 0; i < COLORS.size(); i++) {
+            if (COLORS.get(i).equals(channel.getColor())) {
+                currentIndex = i;
+                break;
+            }
+        }
+        int nextIndex = (currentIndex + 1) % COLORS.size();
+        channel.setColor(COLORS.get(nextIndex));
+        cmd.set(componentId + ".Text", "Color: " + getColorName(channel.getColor()));
+        cmd.set("#StatusText.Text", channelName + " color updated.");
     }
 
     private String getColorName(Color color) {
@@ -106,16 +131,10 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
 
         PlayerSettings settings = babblePlugin.getInstance().getSettingsManager().getSettings(playerRef.getUuid());
         ChannelSettings whisper = settings.getChannel("whisper");
+        ChannelSettings say = settings.getChannel("say");
         UICommandBuilder cmd = new UICommandBuilder();
 
         switch (data.action) {
-            case "refresh":
-                cmd.set("#StatusText.Text", "Settings reloaded from memory.");
-                cmd.set("#WhisperToggle.Text", whisper.isEnabled() ? "Enabled" : "Disabled");
-                cmd.set("#WhisperColor.Text", "Color: " + getColorName(whisper.getColor()));
-                this.sendUpdate(cmd, false);
-                break;
-
             case "toggle_whisper":
                 whisper.setEnabled(!whisper.isEnabled());
                 cmd.set("#WhisperToggle.Text", whisper.isEnabled() ? "Enabled" : "Disabled");
@@ -125,17 +144,21 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
                 break;
 
             case "cycle_whisper_color":
-                int currentIndex = -1;
-                for (int i = 0; i < COLORS.size(); i++) {
-                    if (COLORS.get(i).equals(whisper.getColor())) {
-                        currentIndex = i;
-                        break;
-                    }
-                }
-                int nextIndex = (currentIndex + 1) % COLORS.size();
-                whisper.setColor(COLORS.get(nextIndex));
-                cmd.set("#WhisperColor.Text", "Color: " + getColorName(whisper.getColor()));
-                cmd.set("#StatusText.Text", "Whisper color updated.");
+                cycleColor(whisper, "#WhisperColor", "Whisper", cmd);
+                this.sendUpdate(cmd, false);
+                babblePlugin.getInstance().getSettingsManager().saveSettings(playerRef.getUuid());
+                break;
+
+            case "toggle_say":
+                say.setEnabled(!say.isEnabled());
+                cmd.set("#SayToggle.Text", say.isEnabled() ? "Enabled" : "Disabled");
+                cmd.set("#StatusText.Text", "/say toggled " + (say.isEnabled() ? "ON" : "OFF"));
+                this.sendUpdate(cmd, false);
+                babblePlugin.getInstance().getSettingsManager().saveSettings(playerRef.getUuid());
+                break;
+
+            case "cycle_say_color":
+                cycleColor(say, "#SayColor", "/say", cmd);
                 this.sendUpdate(cmd, false);
                 babblePlugin.getInstance().getSettingsManager().saveSettings(playerRef.getUuid());
                 break;

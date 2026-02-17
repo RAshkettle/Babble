@@ -11,6 +11,9 @@ public class GlobalSettings {
         if (!customChannels.contains("whisper")) {
             customChannels.add("whisper");
         }
+        if (!customChannels.contains("say")) {
+            customChannels.add("say");
+        }
         if (!customChannels.contains("global")) {
             customChannels.add("global");
         }
