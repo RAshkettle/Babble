@@ -21,13 +21,11 @@ import java.awt.Color;
  * Market channel command (/m) - Broadcasts to everyone across all worlds who has the channel enabled.
  */
 public class MarketCommand extends AbstractPlayerCommand {
-    @Nonnull
-    private final RequiredArg<String> messageArg;
+
 
     public MarketCommand() {
         super("market", "Broadcast a message to the market channel");
-        this.messageArg = this.withRequiredArg("message", "com.idiotcoder.babble.commands.market.arg.message",
-                ArgTypes.STRING);
+        this.setAllowsExtraArguments(true);
         this.addAliases("m");
     }
 
@@ -37,7 +35,28 @@ public class MarketCommand extends AbstractPlayerCommand {
                            @Nonnull Ref<EntityStore> ref,
                            @Nonnull PlayerRef playerRef,
                            @Nonnull World world) {
-        String message = (String) context.get(this.messageArg);
+        String input = context.getInputString();
+        String[] parts = input.trim().split("\\s+");
+
+
+        // parts[0] is "m", the rest is the message
+        if (parts.length < 2) {
+            context.sendMessage(Message.raw("Usage: /m <player> <message>").color("#FF5555"));
+            return;
+        }
+
+        String cmd = parts[0];
+
+        // Get everything after the command as the message
+        int messageStart = cmd.length();
+        String message = input.substring(messageStart).trim();
+
+
+
+        if (message.isEmpty()) {
+            context.sendMessage(Message.raw("Usage: /m <message>").color(Color.RED));
+            return;
+        }
         String author = context.sender().getDisplayName();
 
         // Broadcast to all online players across all worlds

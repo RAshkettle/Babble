@@ -21,13 +21,10 @@ import java.awt.Color;
  * Help channel command (/h) - Broadcasts to everyone across all worlds who has the channel enabled.
  */
 public class HelpCommand extends AbstractPlayerCommand {
-    @Nonnull
-    private final RequiredArg<String> messageArg;
 
     public HelpCommand() {
         super("help", "Broadcast a message to the help channel");
-        this.messageArg = this.withRequiredArg("message", "com.idiotcoder.babble.commands.help.arg.message",
-                ArgTypes.STRING);
+        this.setAllowsExtraArguments(true);
         this.addAliases("h");
     }
 
@@ -37,7 +34,13 @@ public class HelpCommand extends AbstractPlayerCommand {
                            @Nonnull Ref<EntityStore> ref,
                            @Nonnull PlayerRef playerRef,
                            @Nonnull World world) {
-        String message = (String) context.get(this.messageArg);
+        String input = context.getInputString();
+        String[] parts = input.trim().split("\\s+");
+        if (parts.length < 2) {
+            context.sendMessage(Message.raw("Usage: /h <message>").color(Color.RED));
+            return;
+        }
+        String message = String.join(" ", java.util.Arrays.copyOfRange(parts, 1, parts.length));
         String author = context.sender().getDisplayName();
 
         // Broadcast to all online players across all worlds

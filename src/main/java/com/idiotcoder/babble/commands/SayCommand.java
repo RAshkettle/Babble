@@ -26,13 +26,11 @@ import java.util.UUID;
  * Once location/chunk APIs are confirmed, replace same-world broadcast with 3-chunk proximity.
  */
 public class SayCommand extends AbstractPlayerCommand {
-    @Nonnull
-    private final RequiredArg<String> messageArg;
+
 
     public SayCommand() {
         super("say", "Local proximity chat (temporary: same world)");
-        this.messageArg = this.withRequiredArg("message", "com.idiotcoder.babble.commands.say.arg.message",
-                ArgTypes.STRING);
+        this.setAllowsExtraArguments(true);
         this.addAliases("s");
     }
 
@@ -42,7 +40,13 @@ public class SayCommand extends AbstractPlayerCommand {
                            @Nonnull Ref<EntityStore> ref,
                            @Nonnull PlayerRef playerRef,
                            @Nonnull World world){
-        String message = (String) context.get(this.messageArg);
+        String input = context.getInputString();
+        String[] parts = input.trim().split("\\s+");
+        if (parts.length < 2) {
+            context.sendMessage(Message.raw("Usage: /s <message>").color(Color.RED));
+            return;
+        }
+        String message = String.join(" ", java.util.Arrays.copyOfRange(parts, 1, parts.length));
         String author = context.sender().getDisplayName();
 
         // Iterate all players in the universe and filter for same-world recipients
