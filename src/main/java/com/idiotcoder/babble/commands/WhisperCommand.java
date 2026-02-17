@@ -17,15 +17,12 @@ public class WhisperCommand extends CommandBase {
     @Nonnull
     private final RequiredArg<PlayerRef> playerArg;
 
-    @Nonnull
-    private final RequiredArg<String> messageArg;
 
     public WhisperCommand() {
         super("whisper", "Send a private message to a player", false);
         this.playerArg = this.withRequiredArg("player", "com.idiotcoder.babble.commands.msg.arg.player",
                 ArgTypes.PLAYER_REF);
-        this.messageArg = this.withRequiredArg("message", "com.idiotcoder.babble.commands.msg.arg.message",
-                ArgTypes.STRING);
+        this.setAllowsExtraArguments(true);
 
         // Add alias
         this.addAliases("w");
@@ -44,8 +41,28 @@ public class WhisperCommand extends CommandBase {
             return;
         }
 
+
+        String input = ctx.getInputString();
+        String[] parts = input.trim().split("\\s+");
+
+
+        // parts[0] is "w", parts[1] is the recipient,  the rest is the message
+        if (parts.length < 3) {
+            ctx.sendMessage(Message.raw("Usage: /w <player> <message>").color("#FF5555"));
+            return;
+        }
+
+        String cmd = parts[0];
+        String user = parts[1];
+
+        // Get everything after the command as the message
+        int messageStart = input.indexOf(user) + user.length();
+        String message = input.substring(messageStart).trim();
+
+
+
         String author = ctx.sender().getDisplayName();
-        String message = (String) ctx.get(this.messageArg);
+
 
         // Get sender's preferred color for whispers (optional: sender could define how they SEE whispers or how they SEND them. 
         // Usually, channel color is global or receiver's preference. 
