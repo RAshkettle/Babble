@@ -14,7 +14,7 @@ $C = "../Common.ui";
 );
 
 Group {
-  Anchor: (Width: 600, Height: 400);
+  Anchor: (Width: 600, Height: 800);
   Background: #141c26(0.98);
   LayoutMode: Top;
   Padding: (Full: 20);

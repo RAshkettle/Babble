@@ -20,7 +20,7 @@ import javax.annotation.Nonnull;
 public class ChannelsCommand extends AbstractPlayerCommand {
 
     public ChannelsCommand() {
-        super("channels", "Open chat channel settings");
+        super("chat", "Open chat channel settings");
         this.addAliases("ch");
     }
 

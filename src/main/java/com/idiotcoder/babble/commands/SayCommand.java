@@ -2,6 +2,7 @@ package com.idiotcoder.babble.commands;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.math.vector.Vector3d;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.arguments.system.RequiredArg;
@@ -14,6 +15,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.idiotcoder.babble.babblePlugin;
 import com.idiotcoder.babble.settings.ChannelSettings;
+
 
 import javax.annotation.Nonnull;
 import java.awt.Color;
@@ -57,6 +59,9 @@ public class SayCommand extends AbstractPlayerCommand {
                 if (!senderWorldId.equals(wid)) {
                     continue;
                 }
+                if (!isWithinChatRange(playerRef, target)) {
+                    continue;
+                }
 
                 ChannelSettings targetSay = babblePlugin.getInstance()
                         .getSettingsManager()
@@ -77,6 +82,28 @@ public class SayCommand extends AbstractPlayerCommand {
             // Fallback: notify sender of an error without crashing command pipeline
             context.sendMessage(Message.raw("Failed to deliver say message.").color(Color.RED));
         }
+    }
+
+    private boolean isWithinChatRange(PlayerRef senderRef, PlayerRef targetRef) {
+
+        if (senderRef == null || targetRef == null) {
+            return false;
+        }
+
+        Vector3d p1 = senderRef.getTransform().getPosition();
+        Vector3d p2 = targetRef.getTransform().getPosition();
+
+
+        double dx = p1.x - p2.x;
+        double dy = p1.y - p2.y;
+        double dz = p1.z - p2.z;
+
+        // Calculate squared distance: (dx^2 + dy^2 + dz^2)
+        double distSq = (dx * dx) + (dy * dy) + (dz * dz);
+
+        // 48 blocks squared is 2304
+        return distSq <= 2304.0;
+
     }
 
     @Override
