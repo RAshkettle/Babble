@@ -129,6 +129,37 @@ Group {
       Anchor: (Height: 60);
       LayoutMode: Left;
       Padding: (Horizontal: 10);
+      Background: #1a2430;
+
+      Label {
+        Text: "Market (/m)";
+        Anchor: (Width: 200);
+        Style: (FontSize: 18, TextColor: #ffffff, VerticalAlignment: Center);
+      }
+
+      Group { FlexWeight: 1; }
+
+      TextButton #MarketToggle {
+        Text: "Active";
+        Anchor: (Width: 80, Height: 34);
+        Style: @PrimaryButton;
+      }
+
+      Group { Anchor: (Width: 10); }
+
+      TextButton #MarketColor {
+        Text: "Color";
+        Anchor: (Width: 100, Height: 34);
+        Style: @SecondaryButton;
+      }
+    }
+
+    Group { Anchor: (Height: 10); }
+
+    Group {
+      Anchor: (Height: 60);
+      LayoutMode: Left;
+      Padding: (Horizontal: 10);
       Background: #1a2430(0.5);
 
       Label {

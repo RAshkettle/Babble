@@ -9,6 +9,7 @@ import com.hypixel.hytale.server.core.command.system.arguments.types.ArgTypes;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractPlayerCommand;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.idiotcoder.babble.babblePlugin;
@@ -16,6 +17,7 @@ import com.idiotcoder.babble.settings.ChannelSettings;
 
 import javax.annotation.Nonnull;
 import java.awt.Color;
+import java.util.UUID;
 
 /**
  * Proximity Say command (/s) — temporary implementation broadcasting to same-world players only.
@@ -37,15 +39,25 @@ public class SayCommand extends AbstractPlayerCommand {
                            @Nonnull Store<EntityStore> store,
                            @Nonnull Ref<EntityStore> ref,
                            @Nonnull PlayerRef playerRef,
-                           @Nonnull World world) {
+                           @Nonnull World world){
         String message = (String) context.get(this.messageArg);
         String author = context.sender().getDisplayName();
 
-        // Iterate all players in the same world and send if their 'say' channel is enabled
-        // and format using their personal 'say' color setting.
+        // Iterate all players in the universe and filter for same-world recipients
+        // and send if their 'say' channel is enabled and format using their personal 'say' color setting.
         try {
-            for (Player targetPlayer : world.getPlayers()) {
-                PlayerRef target = targetPlayer.getPlayerRef();
+            UUID senderWorldId = playerRef.getWorldUuid();
+            for (PlayerRef target : com.hypixel.hytale.server.core.universe.Universe.get().getPlayers()) {
+                UUID wid = target.getWorldUuid();
+                //If we get nulls, we have issues.  TODO:  Log this later
+                if(wid == null || senderWorldId == null){
+                    continue;
+                }
+                // Filter for same world by checking if the target is in the current world context
+                if (!senderWorldId.equals(wid)) {
+                    continue;
+                }
+
                 ChannelSettings targetSay = babblePlugin.getInstance()
                         .getSettingsManager()
                         .getSettings(target.getUuid())

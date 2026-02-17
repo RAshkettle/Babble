@@ -10,6 +10,7 @@ import com.idiotcoder.babble.commands.ReplyCommand;
 import com.idiotcoder.babble.commands.WhisperCommand;
 import com.idiotcoder.babble.commands.SayCommand;
 import com.idiotcoder.babble.commands.HelpCommand;
+import com.idiotcoder.babble.commands.MarketCommand;
 import com.idiotcoder.babble.commands.babblePluginCommand;
 import com.idiotcoder.babble.listeners.PlayerListener;
 import com.idiotcoder.babble.settings.SettingsManager;
@@ -84,6 +85,8 @@ public class babblePlugin extends JavaPlugin {
             LOGGER.at(Level.INFO).log("[babble] Registered /s command");
             getCommandRegistry().registerCommand(new HelpCommand());
             LOGGER.at(Level.INFO).log("[babble] Registered /h command");
+            getCommandRegistry().registerCommand(new MarketCommand());
+            LOGGER.at(Level.INFO).log("[babble] Registered /m command");
 
         } catch (Exception e) {
             LOGGER.at(Level.WARNING).withCause(e).log("[babble] Failed to register commands");

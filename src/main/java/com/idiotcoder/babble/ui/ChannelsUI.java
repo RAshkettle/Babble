@@ -54,6 +54,7 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
         ChannelSettings whisper = settings.getChannel("whisper");
         ChannelSettings say = settings.getChannel("say");
         ChannelSettings help = settings.getChannel("help");
+        ChannelSettings market = settings.getChannel("market");
 
         cmd.set("#WhisperToggle.Text", whisper.isEnabled() ? "Enabled" : "Disabled");
         cmd.set("#WhisperColor.Text", "Color: " + getColorName(whisper.getColor()));
@@ -63,6 +64,9 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
 
         cmd.set("#HelpToggle.Text", help.isEnabled() ? "Enabled" : "Disabled");
         cmd.set("#HelpColor.Text", "Color: " + getColorName(help.getColor()));
+
+        cmd.set("#MarketToggle.Text", market.isEnabled() ? "Enabled" : "Disabled");
+        cmd.set("#MarketColor.Text", "Color: " + getColorName(market.getColor()));
 
         evt.addEventBinding(
             CustomUIEventBindingType.Activating,
@@ -103,6 +107,20 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
             CustomUIEventBindingType.Activating,
             "#HelpColor",
             new EventData().append("Action", "cycle_help_color"),
+            false
+        );
+
+        evt.addEventBinding(
+            CustomUIEventBindingType.Activating,
+            "#MarketToggle",
+            new EventData().append("Action", "toggle_market"),
+            false
+        );
+
+        evt.addEventBinding(
+            CustomUIEventBindingType.Activating,
+            "#MarketColor",
+            new EventData().append("Action", "cycle_market_color"),
             false
         );
 
@@ -151,6 +169,7 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
         ChannelSettings whisper = settings.getChannel("whisper");
         ChannelSettings say = settings.getChannel("say");
         ChannelSettings help = settings.getChannel("help");
+        ChannelSettings market = settings.getChannel("market");
         UICommandBuilder cmd = new UICommandBuilder();
 
         switch (data.action) {
@@ -192,6 +211,20 @@ public class ChannelsUI extends InteractiveCustomUIPage<ChannelsUI.UIEventData> 
 
             case "cycle_help_color":
                 cycleColor(help, "#HelpColor", "/help", cmd);
+                this.sendUpdate(cmd, false);
+                babblePlugin.getInstance().getSettingsManager().saveSettings(playerRef.getUuid());
+                break;
+
+            case "toggle_market":
+                market.setEnabled(!market.isEnabled());
+                cmd.set("#MarketToggle.Text", market.isEnabled() ? "Enabled" : "Disabled");
+                cmd.set("#StatusText.Text", "/market toggled " + (market.isEnabled() ? "ON" : "OFF"));
+                this.sendUpdate(cmd, false);
+                babblePlugin.getInstance().getSettingsManager().saveSettings(playerRef.getUuid());
+                break;
+
+            case "cycle_market_color":
+                cycleColor(market, "#MarketColor", "/market", cmd);
                 this.sendUpdate(cmd, false);
                 babblePlugin.getInstance().getSettingsManager().saveSettings(playerRef.getUuid());
                 break;
